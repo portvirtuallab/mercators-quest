@@ -1,0 +1,19 @@
+/* Movement of the port illustration (art.js). Used by index.html and about.html. */
+.pin{animation:bob 1.3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px)}}
+.blink{animation:bl 4.5s infinite;transform-box:fill-box;transform-origin:center}@keyframes bl{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.sway{animation:sw 5s ease-in-out infinite}@keyframes sw{50%{transform:translateY(5px)}}
+/* the nose points right and up, so the plane climbs from left to right */
+.plane{transform:translate(1300px,-10px);animation:pl 19s linear infinite}@keyframes pl{from{transform:translate(-340px,340px)}to{transform:translate(1960px,-160px)}}
+.gull{animation:gl 24s linear infinite}@keyframes gl{from{transform:translate(-100px,60px)}50%{transform:translate(800px,-20px)}to{transform:translate(1750px,120px)}}
+.flap{transform:scale(var(--s));animation:fl .9s ease-in-out infinite}@keyframes fl{50%{transform:scale(var(--s),calc(var(--s)*.35))}}
+.cloud{transform:translate(300px,var(--y)) scale(var(--s));animation:cl 90s linear infinite}@keyframes cl{from{transform:translate(-420px,var(--y)) scale(var(--s))}to{transform:translate(1900px,var(--y)) scale(var(--s))}}
+.tide{animation:td 7s ease-in-out infinite}.tide.t1{animation-duration:9s;animation-direction:reverse}@keyframes td{50%{transform:translate(20px,6px)}}
+.beam{transform-origin:3px -48px;animation:bm 8s ease-in-out infinite}@keyframes bm{50%{transform:scaleX(-1)}}
+/* cranes: 12 seconds a container, from the quay to the ship */
+.trolley,.rope,.load{animation:tr 12s ease-in-out var(--t) infinite}
+@keyframes tr{0%,8%,96%,100%{transform:none}38%,66%{transform:translate(173.2px,-99.9px)}}
+.rope{transform:scaleY(.04);animation-name:rp}@keyframes rp{0%,40%,64%,100%{transform:scaleY(.04)}50%,54%{transform:scaleY(1)}}
+.load{animation-name:ld}@keyframes ld{0%,4%{transform:none;opacity:1}7%,40%{transform:none;opacity:0}50%{transform:translateY(var(--d));opacity:0}52%,54%{transform:translateY(var(--d));opacity:1}64%,100%{transform:none;opacity:1}}
+.wake{opacity:0}.sail{animation:sail 9s ease-in forwards}.sail .wake{opacity:.75;animation:wk .8s linear infinite}@keyframes sail{to{transform:translate(1080px,623px)}}@keyframes wk{from{stroke-dashoffset:0}to{stroke-dashoffset:68}}
+.arrive{animation:ar .45s cubic-bezier(.22,1,.36,1)}@keyframes ar{from{opacity:0;transform:scale(1.035)}}
+@media(prefers-reduced-motion:reduce){.pin,.blink,.sway,.plane,.gull,.flap,.cloud,.tide,.beam,.trolley,.rope,.load,.sail,.sail .wake,.arrive{animation:none}}

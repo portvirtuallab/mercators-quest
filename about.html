@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About Mercator’s Quest</title>
+<meta name="description" content="A 50-minute classroom game by Port Virtual Lab. Teams run their first shipment from Barcelona to Damietta: quotations, booking, road transport and documents.">
+<link rel="icon" href="logo-pvl.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Open+Sans&display=swap">
+<link rel="stylesheet" href="art.css">
+<style>
+:root{color-scheme:light;--navy:#0B2D63;--blue:#164194;--cyan:#009FE3;--amber:#F9B233;--ink:#10233D;--muted:#56677D;--line:#DFE7EF;--panel:#F5F8FB;--on:#DCE6F5;--main:linear-gradient(135deg,var(--blue),#007EB6);--sh2:0 16px 40px rgba(11,45,99,.22);--d:Sora,Inter,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Inter,Arial,sans-serif}
+h1,h2,h3{font-family:var(--d);font-weight:700;color:var(--navy);letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,4.4vw,54px);line-height:1.04;letter-spacing:-.045em}h1 em{font-style:normal;color:#007EB6}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12}h3{font-size:21px;line-height:1.3}p{margin:0;text-wrap:pretty}
+button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.wr{max-width:1200px;margin:0 auto;padding-inline:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:12px;border:1px solid transparent;background:var(--main);color:#fff;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}.btn.s{background:#fff;color:var(--navy);border-color:#9FB4CC}.btn.s:hover{border-color:var(--blue)}
+.link{border:0;background:none;color:var(--blue);font-weight:700;text-decoration:underline;cursor:pointer;min-height:44px;padding:0;display:inline-flex;align-items:center}
+.top{display:flex;align-items:center;gap:14px;padding:10px 24px;border-bottom:1px solid var(--line)}.top img{height:46px}.top small{font-weight:600;font-size:13px;color:var(--muted)}
+.top nav{margin-left:auto;display:flex;gap:24px}
+/* hero */
+.hero{position:relative;background:var(--cyan);overflow:hidden;min-height:min(740px,calc(100dvh - 67px));display:flex;align-items:center;padding:32px clamp(20px,4vw,64px)}
+.scene{position:absolute;inset:0 0 0 36%}.scene svg{display:block;width:100%;height:100%;overflow:visible}
+.card{position:relative;width:min(450px,100%);background:#fff;border-radius:28px;box-shadow:var(--sh2);padding:30px;display:grid;gap:16px}
+.card label{font-weight:700;font-size:14px;color:var(--navy)}.card input{display:block;width:100%;min-height:52px;margin-top:4px;padding:8px 14px;border:1px solid #7F96B2;border-radius:12px;font:700 22px var(--d);letter-spacing:.12em}.card input[aria-invalid=true]{border:2px solid #A8330F}
+.er{color:#A8330F;font-weight:600;font-size:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.more{display:flex;flex-wrap:wrap;gap:0 22px;font-size:15px}
+.note{background:#E8F6EE;color:#12693F;border-radius:12px;padding:10px 14px;font-weight:600;font-size:15px}
+.who{background:var(--panel);border-radius:16px;padding:14px 16px}.who b{display:block;font:700 21px/1.25 var(--d);color:var(--navy);overflow-wrap:anywhere}.who span{font-size:15px;color:var(--muted)}
+/* journey */
+.sec{padding-block:clamp(56px,8vw,96px)}.lead{max-width:62ch;margin-top:14px;font-size:18px}
+.road{display:block;width:100%;height:300px;border-radius:24px;background:var(--on);margin-top:32px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.steps button{width:100%;height:100%;min-height:52px;border:0;border-top:4px solid var(--line);background:none;text-align:left;padding:10px 6px 6px 0;font-weight:700;font-size:15px;line-height:1.3;color:var(--muted);cursor:pointer}.steps button:hover{color:var(--navy)}.steps button[aria-current=step]{border-color:var(--amber);color:var(--navy)}.steps .past button{border-color:var(--blue)}
+.tell{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:start;margin-top:22px;min-height:150px}.tell h3{margin-bottom:6px}
+.chip{display:flex;align-items:flex-end;gap:10px}.chip svg{display:block;width:92px}.chip>span{background:var(--on);border-radius:24px;padding:8px 6px 0;overflow:hidden}.chip p{background:var(--panel);border-radius:18px;padding:12px 16px;margin-bottom:14px;font-size:15px}
+.in{animation:in .45s cubic-bezier(.22,1,.36,1)}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.smoke{animation:smk 1.1s linear infinite;transform-box:fill-box}@keyframes smk{to{transform:translate(-26px,-16px) scale(1.7);opacity:0}}
+/* audience */
+.aud{background:var(--navy);color:var(--on)}.aud h2,.aud h3{color:#fff}.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);margin-top:36px}.cols p+p{margin-top:12px}.cols h3{margin-bottom:10px;padding-bottom:12px;border-bottom:3px solid var(--amber)}.cols+p{margin-top:36px;padding-top:18px;border-top:1px solid rgba(255,255,255,.22);font-weight:600;color:#fff}
+/* leaderboard */
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(28px,5vw,64px);align-items:center}.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.sea{background:var(--cyan);border-radius:24px;padding:14px 18px 12px;overflow:hidden}.sea .hd{display:flex;justify-content:space-between;font:700 14px var(--d);color:var(--navy)}
+.lane{position:relative;height:74px;border-bottom:2px dashed rgba(255,255,255,.55)}.lane div{position:absolute;bottom:3px;left:calc((100% - 150px)*var(--p));width:150px;transition:left 1.8s cubic-bezier(.45,.05,.2,1)}.lane svg{display:block;width:92px}.lane b{display:block;width:max-content;font:700 13px var(--d);color:var(--navy);background:#fff;border-radius:7px;padding:1px 7px;margin-bottom:3px}
+.cap{margin-top:8px;font-size:14px;color:var(--muted)}
+.contact{border-top:1px solid var(--line)}.contact .wr{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+/* footer: Escola Europea colours and typeface */
+footer{background:#004c99;color:#e6eef8;font:14px/1.6 'Open Sans',Arial,sans-serif}footer .wr{padding-block:40px 24px}footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underline}footer :focus-visible{outline-color:#fff}
+footer .r{display:flex;flex-wrap:wrap;gap:24px;align-items:center;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.18)}footer .r+.r{padding-top:28px}footer .ad{flex:1 1 240px}footer .r img{display:block;width:96px;height:auto;flex:none}
+footer .ac{flex:1 1 260px;display:flex;align-items:center;gap:14px;font-size:12.5px;line-height:1.5;color:#d6e2f0}footer .ac img{width:90px}footer .ac a{flex:none}footer .iso{background:#fff;padding:4px;border-radius:6px}
+footer .lg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:18px;font-size:12px;color:#cbd8e8}footer nav a+a::before{content:"·";margin:0 7px;color:#b8c9de;display:inline-block}
+@media(max-width:900px){.hero{display:block;padding:0 0 28px;min-height:0}.scene{position:relative;inset:auto;height:min(56vw,340px)}.card{margin:-14px auto 0;width:min(450px,calc(100% - 32px));padding:22px}.tell,.cols,.board{grid-template-columns:minmax(0,1fr)}.tell{gap:16px;min-height:330px;align-content:start}.top nav a:not(:last-child),.top small,.top img+small+img{display:none}.road{height:260px}.steps button{font-size:0;min-height:44px}.steps button i{font-size:16px}}
+.steps i{font-style:normal;margin-right:6px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div id="root"></div>
+<noscript><p style="padding:24px">Mercator’s Quest needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
+<script src="config.js"></script><script src="art.js"></script><script src="react.production.min.js"></script><script src="react-dom.production.min.js"></script><script src="htm.umd.js"></script>
+<script>
+{
+const {useState,useEffect,useRef,useMemo,createElement}=React,html=htm.bind((t,p,...c)=>{if(p&&p.class){p={...p,className:p.class};delete p.class}return createElement(t,p,...c)});
+const {C,bay,chip}=window.MQ_ART,CFG=window.MQ_CONFIG||{},MAIL=CFG.CONTACT_EMAIL||'international@escolaeuropea.eu',KEY='pvl-mq-2';
+const CONTACT=`mailto:${MAIL}?subject=${encodeURIComponent("Mercator's Quest in our institution")}`;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const saved=()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');return s&&s.team?{team:s.team,step:s.step||1,pin:s.net&&s.net.pin}:null}catch{return null}};
+
+/* ---------- access: play, leaderboard, log out ---------- */
+function Access(){
+ const [team,setTeam]=useState(saved),[pin,setPin]=useState(()=>(new URLSearchParams(location.search).get('pin')||'').replace(/\D/g,'').slice(0,6)),[err,setErr]=useState(''),inp=useRef(),out=useMemo(()=>new URLSearchParams(location.search).has('out'),[]);
+ useEffect(()=>{const f=()=>setTeam(saved());addEventListener('storage',f);addEventListener('pageshow',f);return()=>{removeEventListener('storage',f);removeEventListener('pageshow',f)}},[]);
+ const open=page=>e=>{e.preventDefault();if(!/^\d{6}$/.test(pin)){setErr('Enter the six-digit PIN your trainer gave you.');inp.current.focus();return}location.href=page+'?pin='+pin};
+ return html`<div class="card"><h1>Mercator’s <em>Quest</em></h1><p>Your first day in freight forwarding. One shipment to Damietta, fifty minutes, and a manager who is nowhere to be found.</p>
+ ${team?html`<div class="who"><b>${team.team}</b><span>${team.step>10?'Mission complete':`Mission ${team.step} of 10`}</span></div><a class="btn" href="index.html">${team.step>10?'See your result':'Continue the mission'}</a><div class="two"><a class="btn s" href=${'leaderboard.html?pin='+(team.pin||'demo')}>Live leaderboard</a><a class="btn s" href="index.html#logout">Log out</a></div>`
+ :html`${out&&html`<p class="note" role="status">You are logged out.</p>`}<form noValidate onSubmit=${open('index.html')} style=${{display:'grid',gap:'12px'}}><label>Session PIN<input ref=${inp} value=${pin} onChange=${e=>{setPin(e.target.value.replace(/\D/g,'').slice(0,6));setErr('')}} inputMode="numeric" autoComplete="off" aria-invalid=${!!err} aria-describedby="pe"/></label><span id="pe" class="er" role="alert" hidden=${!err}>${err}</span><div class="two"><button class="btn" type="submit">Play</button><button class="btn s" type="button" onClick=${open('leaderboard.html')}>Live leaderboard</button></div></form><div class="more"><a class="link" href=${'index.html'+(pin.length===6?'?pin='+pin:'')+'#code'}>I have a team code</a><a class="link" href="index.html#trainer">Trainer access</a></div>`}</div>`}
+
+/* ---------- the journey: a truck, then a ship, driven by the chosen step ---------- */
+const STEPS=[
+ ['The first call','Your desk is ringing',"Blue Banana Industries wants ten pallets of olive oil in Damietta. Read the email, find what matters and open the case file.",'The manager is missing. You have been promoted by accident.',170],
+ ['Quotations','Sea or air?','Visit the SDG Lines and SDG Airlines websites, ask each one for a real quotation and compare price, transit time and conditions.','One is fast. One is cheap. Neither is both. I checked.',500],
+ ['Booking','Get that container moving','Book the vessel, quote the lorry on the Play Haulier website and choose the road that reaches the terminal before the cut-off.','The ship leaves with you or without you.',820],
+ ['The incident','Trouble on the road','The coast road is closed and the driver is waiting. Pick a solution, count the minutes and write to the customer.','Breathe. Then calculate.',1060],
+ ['Paperwork','The last shipment','Correct the draft Bill of Lading, send the customer your price and authorise the shipment. Every decision is in your evidence file.','I always believed in you. Since approximately now.',1570]];
+const WORLD=2200;
+/* glides a number to its target; timed by the clock, so slow devices arrive just as soon */
+function useGlide(to){const [v,setV]=useState({x:to,d:0}),now=useRef(to);
+ useEffect(()=>{const from=now.current,dist=to-from;if(calm||!dist){now.current=to;setV({x:to,d:0});return}const T=Math.max(900,Math.min(3200,Math.abs(dist)*3.2)),t0=performance.now();let id;const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/T)),e=k<.5?2*k*k:1-2*(1-k)*(1-k);now.current=from+dist*e;setV({x:now.current,d:k<1?dist/T*1000*(k<.5?4*k:4*(1-k)):0});if(k<1)id=requestAnimationFrame(f)};id=requestAnimationFrame(f);return()=>cancelAnimationFrame(id)},[to]);return v}
+const Box=({x,y})=>html`<g transform=${`translate(${x} ${y})`}><rect width="84" height="38" fill=${C.a}/>${[14,28,42,56,70].map(i=>html`<path key=${i} d=${`M${i} 5v28`} stroke="#D66F14" strokeWidth="3"/>`)}</g>`;
+const Wheel=({x,turn})=>html`<g transform=${`translate(${x} 0) rotate(${turn})`}><circle r="11" fill=${C.n}/><circle r="4.5" fill="#fff"/><path d="M0-9V9M-9 0H9" stroke=${C.m} strokeWidth="2"/></g>`;
+function Truck({x,d,loaded}){const back=useRef(1);if(Math.abs(d)>8)back.current=d<0?-1:1;return html`<g transform=${`translate(${x} 219) scale(${back.current} 1)`}>${Math.abs(d)>60&&[0,1,2].map(i=>html`<circle key=${i} class="smoke" style=${{animationDelay:-i*.36+'s'}} cx="-66" cy="-8" r="5" fill="#fff"/>`)}<rect x="-62" y="-16" width="124" height="8" fill=${C.n}/>${loaded&&html`<${Box} x=${-60} y=${-54}/>`}<path d="M28-8V-52H48L64-30V-8Z" fill=${C.b}/><path d="M35-46H46L56-30H35Z" fill=${C.o}/>${[-46,-20,46].map(i=>html`<${Wheel} key=${i} x=${i} turn=${x*5*back.current}/>`)}</g>`}
+const Ship=({x,loaded})=>html`<g transform=${`translate(${x} 0)`}><g class="sway"><rect x="-128" y="126" width="38" height="66" fill="#fff"/><path d="M-122 138h26M-122 152h26" stroke=${C.b} strokeWidth="6"/><rect x="-118" y="108" width="16" height="20" fill=${C.r}/>${[0,1].map(i=>html`<g key=${i}><rect x=${-80+i*88} y="154" width="84" height="38" fill=${[C.c,C.i][i]}/></g>`)}${loaded&&html`<${Box} x=${-36} y=${116}/>`}<path d="M-146 192H148L122 246H-126Z" fill=${C.n}/><path d="M-134 222H134L122 246H-126Z" fill=${C.r}/></g></g>`;
+function Road({x,d,w,h,step}){const quay=1170,t=Math.min(x,quay),on=x>quay,sx=1400+Math.max(0,x-quay)*1.0,f=on?t+(sx-t)*Math.min(1,(x-quay)/180):t,cam=Math.max(0,Math.min(WORLD-w,f-w*.42)),y=300-h;
+ const sign=(a,s,on)=>html`<g transform=${`translate(${a} 0)`}><rect x=${-s.length*5-14} y="22" width=${s.length*10+28} height="32" rx="10" fill=${on?C.a:'#fff'}/><text textAnchor="middle" y="44" fontFamily="Sora,Arial" fontWeight="700" fontSize="15" fill=${C.n}>${s}</text></g>`;
+ const windows=(x,y,n,m,c)=>Array.from({length:n*m},(_,i)=>html`<rect key=${i} x=${x+(i%n)*26} y=${y+(i/n|0)*28} width="15" height="16" fill=${c}/>`);
+ return html`<svg class="road" viewBox=${`${cam} ${y} ${w} ${h}`} role="img" aria-label=${'The route of the shipment. Now: '+STEPS[step][0]}>
+ <g transform=${`translate(${cam*.45} 0)`}><circle cx="620" cy="90" r="34" fill=${C.a}/>${[0,1,2,3].map(i=>html`<path key=${i} d=${`M${i*430-60} 230q110-${90+i%2*40} 240-30t260 30Z`} fill=${C.m}/>`)}</g>
+ <rect y="230" width="1290" height="70" fill=${C.i}/><path d="M0 252H1290" stroke="#fff" strokeWidth="4" strokeDasharray="26 22"/><rect y="226" width="1290" height="6" fill="#fff"/>
+ <g><rect x="100" y="76" width="140" height="150" fill=${C.b}/>${windows(123,92,4,4,C.a)}</g>
+ <g><rect x="390" y="68" width="92" height="158" fill=${C.c}/>${windows(402,82,3,5,'#fff')}<rect x="510" y="150" width="150" height="76" fill="#fff"/><rect x="510" y="150" width="150" height="14" fill=${C.b}/>${windows(524,178,5,1,C.c)}</g>
+ <g><rect x="730" y="130" width="190" height="96" fill=${C.b}/>${[0,1,2].map(i=>html`<rect key=${i} x=${742+i*58} y="160" width="48" height="66" fill=${C.o}/>`)}<rect x="730" y="130" width="190" height="12" fill=${C.a}/></g>
+ <g transform="translate(1140 226)"><path d="M0 0V-46M44 0V-46" stroke=${C.n} strokeWidth="5"/><rect x="-14" y="-52" width="72" height="18" fill="#fff"/><path d="M-10-34l12-18h13l-12 18ZM16-34l12-18h13l-12 18ZM42-34l12-18h4v12l-4 6Z" fill=${C.r}/></g>
+ <g stroke=${C.b} strokeWidth="9" fill="none"><path d="M1214 226V80M1268 226V80M1214 150H1268"/><path d="M1180 80H1480" stroke=${C.r} strokeWidth="11"/><path d="M1241 80V48L1460 80M1241 48L1184 80" strokeWidth="4"/></g>
+ <${Truck} x=${t} d=${on?0:d} loaded=${!on}/>
+ <${Ship} x=${sx} loaded=${on}/>
+ <rect x="1290" y="236" width="700" height="64" fill=${C.c}/><g class="tide">${Array.from({length:14},(_,i)=>html`<path key=${i} d=${`M${1310+i*47} ${256+i%2*18}q11-8 22 0t22 0`} stroke="#fff" strokeOpacity=".7" strokeWidth="3" fill="none"/>`)}</g>
+ <g><rect x="1980" y="226" width="220" height="74" fill=${C.a}/><rect x="2030" y="120" width="120" height="106" fill="#fff"/><path d="M2060 120q30-54 60 0Z" fill=${C.k}/>${windows(2046,142,4,2,C.c)}</g>
+ ${sign(170,'Your office',step===0)}${sign(500,'Quotations',step===1)}${sign(825,'Play Haulier',step===2)}${sign(1130,'Road closed',step===3)}${sign(1590,'To Damietta',step===4)}</svg>`}
+function Journey(){const [i,setI]=useState(0),[auto,setAuto]=useState(!calm),[size,setSize]=useState([1100,300]),box=useRef(),[seen,setSeen]=useState(false),g=useGlide(STEPS[i][4]);
+ useEffect(()=>{const el=box.current,ro=new ResizeObserver(()=>{const a=el.clientWidth;setSize([Math.max(320,a),a<850?260:300])});ro.observe(el);const io=new IntersectionObserver(e=>setSeen(e[0].isIntersecting),{threshold:.35});io.observe(el);return()=>{ro.disconnect();io.disconnect()}},[]);
+ useEffect(()=>{if(!auto||!seen)return;const t=setTimeout(()=>{if(i<4)setI(i+1);else setAuto(false)},5500);return()=>clearTimeout(t)},[i,auto,seen]);
+ const s=STEPS[i];return html`<section class="sec" id="how"><div class="wr"><h2>One container, from the first call to the open sea</h2><p class="lead">Teams play on a phone, tablet or computer. The companies have their own websites, and the quotations have to be requested there.</p>
+ <div ref=${box}><${Road} x=${g.x} d=${g.d} w=${size[0]} h=${size[1]} step=${i}/></div>
+ <ol class="steps">${STEPS.map((x,k)=>html`<li key=${k} class=${k<i?'past':''}><button aria-current=${k===i?'step':undefined} aria-label=${`${k+1}. ${x[0]}`} onClick=${()=>{setAuto(false);setI(k)}}><i>${k+1}</i>${x[0]}</button></li>`)}</ol>
+ <div class="tell" aria-live=${auto?'off':'polite'}><div class="in" key=${'a'+i}><h3>${s[1]}</h3><p>${s[2]}</p></div><div class="chip in" key=${'b'+i}><span dangerouslySetInnerHTML=${{__html:chip}} style=${{width:'104px',flex:'none'}} aria-hidden="true"/><p>${s[3]}</p></div></div></div></section>`}
+
+/* ---------- sample race ---------- */
+const PAL=[['#164194','#F9B233','#fff'],['#0B2D63','#E84E1B','#DCE6F5'],['#445FA8','#fff','#F9B233'],['#E84E1B','#0B2D63','#fff']];
+const Mini=({c:[h,a,b]})=>html`<svg viewBox="0 0 118 52" aria-hidden="true"><rect x="8" y="8" width="15" height="26" fill="#fff"/><rect x="12" y="0" width="7" height="9" fill=${a}/>${[0,1,2,3].map(k=>html`<rect key=${k} x=${28+k*19} y="22" width="17" height="12" fill=${k%2?a:b}/>`)}<path d="M0 34H116L104 50H12Z" fill=${h}/></svg>`;
+const START=[['Honey Forwarding',2],['Jade Logistics',4],['Coral Shipping',1],['Indigo Freight',3]];
+function Race(){const [r,setR]=useState(START.map(x=>x[1]));
+ useEffect(()=>{if(calm)return;const t=setInterval(()=>setR(o=>{if(o.every(v=>v>=10))return START.map(x=>x[1]);const n=[...o],L=n.map((v,i)=>i).filter(i=>n[i]<10),k=L[Math.floor(Math.random()*L.length)];n[k]++;return n}),1700);return()=>clearInterval(t)},[]);
+ return html`<div><div class="sea" aria-hidden="true"><div class="hd"><span>Barcelona</span><span>Damietta</span></div>${START.map((x,i)=>html`<div class="lane" key=${i}><div style=${{'--p':r[i]/10}}><b>${x[0]}</b><${Mini} c=${PAL[i]}/></div></div>`)}</div><p class="cap">Sample race with invented results.</p></div>`}
+
+const Foot=()=>html`<footer><div class="wr"><div class="r"><img src="https://escolaeuropea.eu/wp-content/uploads/2023/12/logo-blanco-fondo-transparente.png" alt="Escola Europea – Intermodal Transport"/><div class="ad">Moll de Barcelona s/n · Jardins de l'Areté, 1<br/>08039 Barcelona (Spain)<br/><a href="tel:+34932986070">(+34) 93 298 6070</a> · <a href="mailto:info@escolaeuropea.eu">info@escolaeuropea.eu</a></div>
+ <nav aria-label="Social media"><a href="https://www.linkedin.com/school/escola-europea-intermodal-transport/">LinkedIn</a><a href="https://www.instagram.com/escolaeuropeaeu/">Instagram</a><a href="https://www.facebook.com/ESCOLAEUROPEA/">Facebook</a><a href="https://www.youtube.com/@EscolaEuropea">YouTube</a><a href="https://www.pvl.one/">pvl.one</a></nav></div>
+ <div class="r"><div class="ac"><img class="iso" loading="lazy" src="https://escolaeuropea.eu/wp-content/uploads/2026/05/Brand_Spain_9001_EN_2821-26-EEIT.jpg" alt="ISO 9001:2015 certification"/><p>Certified to UNE-EN ISO 9001:2015 for training activities in transport and logistics.</p></div>
+ <div class="ac"><img loading="lazy" src="https://escolaeuropea.eu/wp-content/uploads/2025/03/PFS-Leader-Badge-Full-Negative_sm-1.png" alt="Pact for Skills leader"/><p>Member of the #PactForSkills, the European Commission initiative for the skills of workers in Europe.</p></div>
+ <div class="ac"><a href="https://www.accio.gencat.cat/ca/accio/processos-acreditacio/agents-suport-internacionalitzacio/"><img loading="lazy" src="https://escolaeuropea.eu/wp-content/uploads/2025/04/Logo_AgentsofInternationalization_sm.png" alt="ACCIÓ internationalisation support agent"/></a><p>Accredited by ACCIÓ as an Internationalisation Support Agent.</p></div></div>
+ <div class="lg"><div>© 2026 Escola Europea – Intermodal Transport. All rights reserved.</div><nav aria-label="Legal"><a href="https://escolaeuropea.eu/legal-notice/">Legal notice</a><a href="https://escolaeuropea.eu/privacy-policy/">Privacy policy</a></nav></div></div></footer>`;
+
+function App(){const art=useMemo(()=>({__html:bay({plain:1}).replace('xMidYMid slice','xMidYMid meet')}),[]);
+ return html`<header class="top"><img src="logo-pvl.webp" alt="Port Virtual Lab"/><small>Powered by</small><img src="logo-escola.webp" alt="Escola Europea – Intermodal Transport"/><nav aria-label="Page"><a class="link" href="#how">How it works</a><a class="link" href="#who">Who it is for</a><a class="link" href="#contact">Contact</a></nav></header>
+ <main><section class="hero"><div class="scene" aria-hidden="true" dangerouslySetInnerHTML=${art}/><${Access}/></section>
+ <${Journey}/>
+ <section class="sec aud" id="who"><div class="wr"><h2>Made for the classroom</h2><div class="cols"><div><h3>For students</h3><p>For anyone taking first steps in transport, logistics or international trade. No experience needed: the story explains each task as it arrives.</p><p>Teams have up to six players, and a different player leads each mission.</p></div><div><h3>For trainers</h3><p>Create a session, share the PIN and project the leaderboard. Each team hands in ten pieces of evidence, with screenshots of their quotations.</p><p>You accept them or send them back with a comment, and the team sees your answer inside the game.</p></div></div><p>50 minutes. Nothing to install. The game is in English.</p></div></section>
+ <section class="sec"><div class="wr board"><div><h2>Watch the fleet cross the Mediterranean</h2><p class="lead">Every team is a ship. It moves towards Damietta with each mission they finish, live on the classroom screen. Only team names are shown.</p><div class="acts"><a class="btn" href="leaderboard.html">Open a live leaderboard</a><a class="btn s" href="leaderboard.html?pin=demo">See the demo</a></div></div><${Race}/></div></section>
+ <section class="sec contact" id="contact"><div class="wr"><div><h2>Play it with your class</h2><p class="lead">Write to us and we will help you prepare your first session.</p></div><div><a class="btn" href=${CONTACT}>Contact Port Virtual Lab</a><p class="cap">${MAIL}</p></div></div></section></main><${Foot}/>`}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+if(location.hash)requestAnimationFrame(()=>setTimeout(()=>document.querySelector(location.hash)?.scrollIntoView(),60));
+}
+</script></body></html>

@@ -5,22 +5,25 @@ A Port Virtual Lab game, by Escola Europea – Intermodal Transport.
 | File | What it is for |
 |---|---|
 | `index.html` | The game (phone, tablet and computer) |
+| `about.html` | The cover page: what the game is, access with the PIN, live leaderboard, log out and contact |
 | `leaderboard.html` | The live leaderboard, built with React, to project in class |
 | `config.js` | Paste the Google Sheet address here. It is the only file you edit |
-| `vendor/` | React and the QR generator. Do not change |
-| `apps-script/Code.gs` | The code you paste into the Google Sheet |
+| `art.js`, `art.css` | The port illustration and its animations, shared by the game and the cover page |
+| `logo-pvl.webp`, `logo-escola.webp` | Logos of the cover page |
+| `react*.js`, `htm.umd.js`, `qrcode.js` | React and the QR generator. Do not change |
+| `Code.gs` | The code you paste into the Google Sheet |
 
 ## 1. Upload the game to GitHub
 
 1. On github.com, with the `portvirtuallab` account: **New repository**. Name: `mercators-quest`. Type: **Public**. **Create repository**.
-2. Click **uploading an existing file**. Drag in the contents of this folder, including `vendor` and `apps-script`. **Commit changes**.
+2. Click **uploading an existing file**. Drag in the contents of this folder. **Commit changes**.
 3. **Settings > Pages**. Source: **Deploy from a branch**. Branch: **main**, folder **/ (root)**. **Save**.
 4. After a few minutes the game is at `https://portvirtuallab.github.io/mercators-quest/`.
 
 ## 2. Prepare the Google Sheet
 
 1. Create a new sheet at sheets.new. Name: `Mercator's Quest – Mission Control`.
-2. **Extensions > Apps Script**. Delete what is there, paste all of `apps-script/Code.gs` and save.
+2. **Extensions > Apps Script**. Delete what is there, paste all of `Code.gs` and save.
 3. At the top, choose the function `setup` and click **Run**. Accept the permissions (spreadsheet and Drive).
 4. Go back to the sheet. You will see the tabs **Sessions, Teams, Evidence** and **Settings**.
 5. In **Settings**, next to `Game URL`, paste `https://portvirtuallab.github.io/mercators-quest/`.
