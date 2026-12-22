@@ -1,0 +1,62 @@
+# Mercator's Quest · The Last Shipment
+
+A Port Virtual Lab game, by Escola Europea – Intermodal Transport.
+
+| File | What it is for |
+|---|---|
+| `index.html` | The game (phone, tablet and computer) |
+| `leaderboard.html` | The live leaderboard, built with React, to project in class |
+| `config.js` | Paste the Google Sheet address here. It is the only file you edit |
+| `vendor/` | React and the QR generator. Do not change |
+| `apps-script/Code.gs` | The code you paste into the Google Sheet |
+
+## 1. Upload the game to GitHub
+
+1. On github.com, with the `portvirtuallab` account: **New repository**. Name: `mercators-quest`. Type: **Public**. **Create repository**.
+2. Click **uploading an existing file**. Drag in the contents of this folder, including `vendor` and `apps-script`. **Commit changes**.
+3. **Settings > Pages**. Source: **Deploy from a branch**. Branch: **main**, folder **/ (root)**. **Save**.
+4. After a few minutes the game is at `https://portvirtuallab.github.io/mercators-quest/`.
+
+## 2. Prepare the Google Sheet
+
+1. Create a new sheet at sheets.new. Name: `Mercator's Quest – Mission Control`.
+2. **Extensions > Apps Script**. Delete what is there, paste all of `apps-script/Code.gs` and save.
+3. At the top, choose the function `setup` and click **Run**. Accept the permissions (spreadsheet and Drive).
+4. Go back to the sheet. You will see the tabs **Sessions, Teams, Evidence** and **Settings**.
+5. In **Settings**, next to `Game URL`, paste `https://portvirtuallab.github.io/mercators-quest/`.
+
+## 3. Connect the game to the sheet
+
+1. In Apps Script: **Deploy > New deployment**. Type: **Web app**.
+2. Execute as: **Me**. Who has access: **Anyone**. **Deploy**.
+3. Copy the URL that ends in `/exec`.
+4. On GitHub open `config.js`, click the pencil and paste the URL between the quotes of `API_URL: ""`. **Commit changes**.
+
+If you change `Code.gs` later: **Deploy > Manage deployments > pencil > New version**. The URL stays the same.
+
+## 4. Before each class
+
+1. In the sheet: menu **Mercator's Quest > New session**. If you do not see the menu, reload the sheet.
+2. It gives you the **PIN**, the student link and the leaderboard link.
+3. In **Sessions**, fill in `SDG Lines course code` (the course code of the Quotation Desk) and `SDG Airlines PIN`. Students receive them when they buy the code in the Marketplace.
+4. If you do not want to use SDG Airlines, untick `Include air quotation` before the teams join.
+5. Project the leaderboard. Students join with the QR code.
+
+## 5. Assess
+
+Everything is in the **Evidence** tab, one row per piece of evidence:
+
+- **What they filled in**, **Message from the team**, **Quotation ref.** and **Total €**.
+- **Automatic check**: compares the total with the reference in Settings.
+- **Proof**: opens the screenshot or PDF, stored in your Drive.
+- **Decision**: `Accepted` or `Needs work`. The team sees it in the game and can send another screenshot.
+- **Trainer points**: extra or penalty points. They are added to the leaderboard.
+- **Comment for the team**: the team reads it in the game.
+
+The score of each team, category by category, is in **Teams**.
+
+To hide the points on screen, untick `Show points` in Sessions. To close the class, untick `Open`.
+
+## Personal data
+
+First names, answers and screenshots are stored in the sheet and the Drive of the person who creates it. The leaderboard shows team names only.
