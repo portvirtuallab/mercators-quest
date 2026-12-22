@@ -45,6 +45,10 @@ If you change `Code.gs` later: **Deploy > Manage deployments > pencil > New vers
 4. If you do not want to use SDG Airlines, untick `Include air quotation` before the teams join.
 5. Project the leaderboard. Students join with the QR code.
 
+### Start from scratch
+
+Menu **Mercator's Quest > Delete everything and start again**. It empties Sessions, Teams and Evidence for all classes, after you type DELETE, and keeps Settings. It can also move the files the teams sent to the Drive trash. For a normal class you do not need this: create a new session.
+
 ## 5. Assess
 
 Everything is in the **Evidence** tab, one row per piece of evidence:

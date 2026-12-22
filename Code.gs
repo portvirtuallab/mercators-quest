@@ -16,12 +16,13 @@ const HEAD = {
 };
 const DECISION = ['To review', 'Accepted', 'Needs work'];
 const NAVY = '#0B2D63';
+const GAME_URL = 'https://portvirtuallab.github.io/mercators-quest/';
 const col = (tab, name) => HEAD[tab].indexOf(name) + 1;
 const sheetOf = k => SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TAB[k]);
 
 /* ---------- menu and setup ---------- */
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu("Mercator's Quest").addItem('New session', 'newSession').addItem('Recalculate totals', 'recalcAll').addSeparator().addItem('Set up this spreadsheet', 'setup').addToUi();
+  SpreadsheetApp.getUi().createMenu("Mercator's Quest").addItem('New session', 'newSession').addItem('Recalculate totals', 'recalcAll').addSeparator().addItem('Delete everything and start again', 'startOver').addItem('Set up this spreadsheet', 'setup').addToUi();
 }
 
 function setup() {
@@ -62,10 +63,37 @@ function newSession() {
   ui.alert('Session ready', 'PIN: ' + s.pin + '\n\nStudents: ' + s.link + '\n\nLeaderboard: ' + s.board + '\n\nWrite the SDG Lines course code and the SDG Airlines PIN in the Sessions tab before you start.', ui.ButtonSet.OK);
 }
 
+/* Empties Sessions, Teams and Evidence. Settings and the headings stay as they are. */
+function startOver() {
+  const ui = SpreadsheetApp.getUi(), n = k => rows_(k).length;
+  const a = ui.prompt('Delete everything and start again', 'This deletes ' + n('ses') + ' sessions, ' + n('team') + ' teams and ' + n('ev') + ' pieces of evidence, for all classes. Settings are kept.\n\nTo continue, type DELETE:', ui.ButtonSet.OK_CANCEL);
+  if (a.getSelectedButton() !== ui.Button.OK) return;
+  if (a.getResponseText().trim().toUpperCase() !== 'DELETE') { ui.alert('Nothing was deleted. You did not type DELETE.'); return; }
+  const files = ui.alert('Screenshots and PDFs', 'Do you also want to move the files the teams sent to the Google Drive trash?', ui.ButtonSet.YES_NO_CANCEL);
+  if (files !== ui.Button.YES && files !== ui.Button.NO) { ui.alert('Nothing was deleted.'); return; }
+  lock_(clearAll_);
+  let note = '';
+  if (files === ui.Button.YES) try { trashFiles_(); } catch (e) { note = '\n\nThe files could not be moved to the trash. Delete them in Google Drive.'; }
+  ui.alert('Everything is empty', 'Now create your first session.' + note, ui.ButtonSet.OK);
+  newSession();
+}
+function clearAll_() {
+  CacheService.getScriptCache().removeAll(rows_('ses').map(r => 'b' + r[0]));
+  ['ev', 'team', 'ses'].forEach(k => {
+    const s = sheetOf(k), n = s.getLastRow() - 1; if (n < 1) return;
+    if (k === 'ses') s.getRange(2, col('ses', 'Open'), n, 3).removeCheckboxes();
+    s.getRange(2, 1, n, s.getLastColumn()).clearContent();
+  });
+}
+function trashFiles_() {
+  const it = DriveApp.getFolderById(String(setting_('Evidence folder ID'))).getFolders();
+  while (it.hasNext()) { const f = it.next(); if (/^Session \d{6}$/.test(f.getName())) f.setTrashed(true); }
+}
+
 function createSession_(name) {
   const used = rows_('ses').map(r => String(r[0]));
   let pin; do { pin = String(Math.floor(100000 + Math.random() * 900000)); } while (used.indexOf(pin) >= 0);
-  const base = String(setting_('Game URL') || '').replace(/index\.html$/, '').replace(/\/*$/, '/');
+  const base = String(setting_('Game URL') || GAME_URL).replace(/index\.html$/, '').replace(/\/*$/, '/');
   const link = base + '?pin=' + pin, board = base + 'leaderboard.html?pin=' + pin, s = sheetOf('ses'), n = s.getLastRow() + 1;
   s.getRange(n, 1).setNumberFormat('@');
   s.getRange(n, col('ses', 'Open'), 1, 3).insertCheckboxes();
