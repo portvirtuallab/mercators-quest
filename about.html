@@ -21,7 +21,7 @@ button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--n
 .top nav{margin-left:auto;display:flex;gap:24px}
 /* hero */
 .hero{position:relative;background:var(--cyan);overflow:hidden;min-height:min(740px,calc(100dvh - 67px));display:flex;align-items:center;padding:32px clamp(20px,4vw,64px)}
-.scene{position:absolute;inset:0 0 0 36%}.scene svg{display:block;width:100%;height:100%;overflow:visible}
+.scene{position:absolute;inset:0;overflow:hidden}.scene svg{display:block;width:100%;height:100%}
 .card{position:relative;width:min(450px,100%);background:#fff;border-radius:28px;box-shadow:var(--sh2);padding:30px;display:grid;gap:16px}
 .card label{font-weight:700;font-size:14px;color:var(--navy)}.card input{display:block;width:100%;min-height:52px;margin-top:4px;padding:8px 14px;border:1px solid #7F96B2;border-radius:12px;font:700 22px var(--d);letter-spacing:.12em}.card input[aria-invalid=true]{border:2px solid #A8330F}
 .er{color:#A8330F;font-weight:600;font-size:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.more{display:flex;flex-wrap:wrap;gap:0 22px;font-size:15px}
@@ -33,7 +33,7 @@ button,input{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--n
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0 0;padding:0;list-style:none}
 .steps button{width:100%;height:100%;min-height:52px;border:0;border-top:4px solid var(--line);background:none;text-align:left;padding:10px 6px 6px 0;font-weight:700;font-size:15px;line-height:1.3;color:var(--muted);cursor:pointer}.steps button:hover{color:var(--navy)}.steps button[aria-current=step]{border-color:var(--amber);color:var(--navy)}.steps .past button{border-color:var(--blue)}
 .tell{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:start;margin-top:22px;min-height:150px}.tell h3{margin-bottom:6px}
-.chip{display:flex;align-items:flex-end;gap:10px}.chip svg{display:block;width:92px}.chip>span{background:var(--on);border-radius:24px;padding:8px 6px 0;overflow:hidden}.chip p{background:var(--panel);border-radius:18px;padding:12px 16px;margin-bottom:14px;font-size:15px}
+.chip{display:flex;align-items:flex-end;gap:10px}.chip img{width:92px;height:92px}.chip>span{flex:none}.chip p{background:var(--panel);border-radius:18px;padding:12px 16px;margin-bottom:14px;font-size:15px}
 .in{animation:in .45s cubic-bezier(.22,1,.36,1)}@keyframes in{from{opacity:0;transform:translateY(10px)}}
 .smoke{animation:smk 1.1s linear infinite;transform-box:fill-box}@keyframes smk{to{transform:translate(-26px,-16px) scale(1.7);opacity:0}}
 /* audience */
@@ -54,7 +54,7 @@ footer .lg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;pa
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body><div id="root"></div>
 <noscript><p style="padding:24px">Mercator’s Quest needs JavaScript. Turn it on in your browser and reload the page.</p></noscript>
-<script src="config.js"></script><script src="art.js"></script><script src="react.production.min.js"></script><script src="react-dom.production.min.js"></script><script src="htm.umd.js"></script>
+<script src="config.js"></script><script src="art.js"></script><script src="intro.js"></script><script src="react.production.min.js"></script><script src="react-dom.production.min.js"></script><script src="htm.umd.js"></script>
 <script>
 {
 const {useState,useEffect,useRef,useMemo,createElement}=React,html=htm.bind((t,p,...c)=>{if(p&&p.class){p={...p,className:p.class};delete p.class}return createElement(t,p,...c)});
@@ -68,7 +68,7 @@ function Access(){
  const [team,setTeam]=useState(saved),[pin,setPin]=useState(()=>(new URLSearchParams(location.search).get('pin')||'').replace(/\D/g,'').slice(0,6)),[err,setErr]=useState(''),inp=useRef(),out=useMemo(()=>new URLSearchParams(location.search).has('out'),[]);
  useEffect(()=>{const f=()=>setTeam(saved());addEventListener('storage',f);addEventListener('pageshow',f);return()=>{removeEventListener('storage',f);removeEventListener('pageshow',f)}},[]);
  const open=page=>e=>{e.preventDefault();if(!/^\d{6}$/.test(pin)){setErr('Enter the six-digit PIN your trainer gave you.');inp.current.focus();return}location.href=page+'?pin='+pin};
- return html`<div class="card"><h1>Mercator’s <em>Quest</em></h1><p>Your first day in freight forwarding. One shipment to Damietta, fifty minutes, and a manager who is nowhere to be found.</p>
+ return html`<div class="card"><h1>Mercator’s <em>Quest</em></h1><p>Your first day in freight forwarding. One shipment to Damietta, fifty minutes, and a manager who is nowhere to be found.</p><button type="button" class="vid" data-intro><span><img src="img/intro.webp" alt="" width="640" height="360"/><i></i></span><span><b>Ready?</b>Watch the mission briefing, 25 seconds</span></button>
  ${team?html`<div class="who"><b>${team.team}</b><span>${team.step>10?'Mission complete':`Mission ${team.step} of 10`}</span></div><a class="btn" href="index.html">${team.step>10?'See your result':'Continue the mission'}</a><div class="two"><a class="btn s" href=${'leaderboard.html?pin='+(team.pin||'demo')}>Live leaderboard</a><a class="btn s" href="index.html#logout">Log out</a></div>`
  :html`${out&&html`<p class="note" role="status">You are logged out.</p>`}<form noValidate onSubmit=${open('index.html')} style=${{display:'grid',gap:'12px'}}><label>Session PIN<input ref=${inp} value=${pin} onChange=${e=>{setPin(e.target.value.replace(/\D/g,'').slice(0,6));setErr('')}} inputMode="numeric" autoComplete="off" aria-invalid=${!!err} aria-describedby="pe"/></label><span id="pe" class="er" role="alert" hidden=${!err}>${err}</span><div class="two"><button class="btn" type="submit">Play</button><button class="btn s" type="button" onClick=${open('leaderboard.html')}>Live leaderboard</button></div></form><div class="more"><a class="link" href=${'index.html'+(pin.length===6?'?pin='+pin:'')+'#code'}>I have a team code</a><a class="link" href="index.html#trainer">Trainer access</a></div>`}</div>`}
 
@@ -126,11 +126,11 @@ const Foot=()=>html`<footer><div class="wr"><div class="r"><img src="https://esc
  <div class="ac"><a href="https://www.accio.gencat.cat/ca/accio/processos-acreditacio/agents-suport-internacionalitzacio/"><img loading="lazy" src="https://escolaeuropea.eu/wp-content/uploads/2025/04/Logo_AgentsofInternationalization_sm.png" alt="ACCIÓ internationalisation support agent"/></a><p>Accredited by ACCIÓ as an Internationalisation Support Agent.</p></div></div>
  <div class="lg"><div>© 2026 Escola Europea – Intermodal Transport. All rights reserved.</div><nav aria-label="Legal"><a href="https://escolaeuropea.eu/legal-notice/">Legal notice</a><a href="https://escolaeuropea.eu/privacy-policy/">Privacy policy</a></nav></div></div></footer>`;
 
-function App(){const art=useMemo(()=>({__html:bay({plain:1}).replace('xMidYMid slice','xMidYMid meet')}),[]);
+function App(){const art=useMemo(()=>({__html:bay({plain:1})}),[]);
  return html`<header class="top"><img src="logo-pvl.webp" alt="Port Virtual Lab"/><small>Powered by</small><img src="logo-escola.webp" alt="Escola Europea – Intermodal Transport"/><nav aria-label="Page"><a class="link" href="#how">How it works</a><a class="link" href="#who">Who it is for</a><a class="link" href="#contact">Contact</a></nav></header>
  <main><section class="hero"><div class="scene" aria-hidden="true" dangerouslySetInnerHTML=${art}/><${Access}/></section>
  <${Journey}/>
- <section class="sec aud" id="who"><div class="wr"><h2>Made for the classroom</h2><div class="cols"><div><h3>For students</h3><p>For anyone taking first steps in transport, logistics or international trade. No experience needed: the story explains each task as it arrives.</p><p>Teams have up to six players, and a different player leads each mission.</p></div><div><h3>For trainers</h3><p>Create a session, share the PIN and project the leaderboard. Each team hands in ten pieces of evidence, with screenshots of their quotations.</p><p>You accept them or send them back with a comment, and the team sees your answer inside the game.</p></div></div><p>50 minutes. Nothing to install. The game is in English.</p></div></section>
+ <section class="sec aud" id="who"><div class="wr"><h2>Made for the classroom</h2><div class="cols"><div><h3>For students</h3><p>For anyone taking first steps in transport, logistics or international trade. No experience needed: the story explains each task as it arrives.</p><p>Teams have up to six players, and a different player leads each mission.</p></div><div><h3>For trainers</h3><p>Create a session, share the PIN and project the leaderboard. Each team hands in ten pieces of evidence, with screenshots of their quotations.</p><p>You accept them or send them back with a comment, and the team sees your answer inside the game. Accepted evidence earns extra points and pushes the ship forward.</p></div></div><p>50 minutes. Nothing to install. The game is in English.</p></div></section>
  <section class="sec"><div class="wr board"><div><h2>Watch the fleet cross the Mediterranean</h2><p class="lead">Every team is a ship. It moves towards Damietta with each mission they finish, live on the classroom screen. Only team names are shown.</p><div class="acts"><a class="btn" href="leaderboard.html">Open a live leaderboard</a><a class="btn s" href="leaderboard.html?pin=demo">See the demo</a></div></div><${Race}/></div></section>
  <section class="sec contact" id="contact"><div class="wr"><div><h2>Play it with your class</h2><p class="lead">Write to us and we will help you prepare your first session.</p></div><div><a class="btn" href=${CONTACT}>Contact Port Virtual Lab</a><p class="cap">${MAIL}</p></div></div></section></main><${Foot}/>`}
 ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);

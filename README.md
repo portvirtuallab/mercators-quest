@@ -8,7 +8,9 @@ A Port Virtual Lab game, by Escola Europea – Intermodal Transport.
 | `about.html` | The cover page: what the game is, access with the PIN, live leaderboard, log out and contact |
 | `leaderboard.html` | The live leaderboard, built with React, to project in class |
 | `config.js` | Paste the Google Sheet address here. It is the only file you edit |
-| `art.js`, `art.css` | The port illustration and its animations, shared by the game and the cover page |
+| `img/` | The pictures: port, office and companies (1664 × 936) and the portraits. Replace a file with another of the same name and size to change it |
+| `intro.mp4`, `intro.js` | The intro video and the window that plays it. To change the video, replace `intro.mp4` and its cover `img/intro.webp` |
+| `art.js`, `art.css` | The port map, its clickable buildings and the animations, shared by the game and the cover page |
 | `logo-pvl.webp`, `logo-escola.webp` | Logos of the cover page |
 | `react*.js`, `htm.umd.js`, `qrcode.js` | React and the QR generator. Do not change |
 | `Code.gs` | The code you paste into the Google Sheet |
@@ -57,7 +59,10 @@ Everything is in the **Evidence** tab, one row per piece of evidence:
 - **Automatic check**: compares the total with the reference in Settings.
 - **Proof**: opens the screenshot or PDF, stored in your Drive.
 - **Decision**: `Accepted` or `Needs work`. The team sees it in the game and can send another screenshot.
-- **Trainer points**: extra or penalty points. They are added to the leaderboard.
+  - `Accepted` gives 10 extra points and moves the ship forward a little.
+  - `Needs work` takes 5 points away and moves the ship back a little. When the team sends the evidence again, it returns to `To review` and the penalty disappears.
+  - Change both values in **Settings**. Use 0 to switch them off.
+- **Trainer points**: extra or penalty points of your choice, on top of the above.
 - **Comment for the team**: the team reads it in the game.
 
 The score of each team, category by category, is in **Teams**.

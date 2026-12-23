@@ -1,19 +1,23 @@
-/* Movement of the port illustration (art.js). Used by index.html and about.html. */
+/* Movement on top of the pictures (art.js). Used by index.html and about.html. */
 .pin{animation:bob 1.3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px)}}
-.blink{animation:bl 4.5s infinite;transform-box:fill-box;transform-origin:center}@keyframes bl{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
-.sway{animation:sw 5s ease-in-out infinite}@keyframes sw{50%{transform:translateY(5px)}}
 /* the nose points right and up, so the plane climbs from left to right */
-.plane{transform:translate(1300px,-10px);animation:pl 19s linear infinite}@keyframes pl{from{transform:translate(-340px,340px)}to{transform:translate(1960px,-160px)}}
-.gull{animation:gl 24s linear infinite}@keyframes gl{from{transform:translate(-100px,60px)}50%{transform:translate(800px,-20px)}to{transform:translate(1750px,120px)}}
+.plane{transform:translate(1130px,40px);animation:pl 24s linear infinite}@keyframes pl{from{transform:translate(-160px,170px)}to{transform:translate(1800px,-20px)}}
+.gull{animation:gl 26s linear infinite}@keyframes gl{from{transform:translate(-60px,150px)}50%{transform:translate(820px,60px)}to{transform:translate(1740px,130px)}}
 .flap{transform:scale(var(--s));animation:fl .9s ease-in-out infinite}@keyframes fl{50%{transform:scale(var(--s),calc(var(--s)*.35))}}
-.cloud{transform:translate(300px,var(--y)) scale(var(--s));animation:cl 90s linear infinite}@keyframes cl{from{transform:translate(-420px,var(--y)) scale(var(--s))}to{transform:translate(1900px,var(--y)) scale(var(--s))}}
-.tide{animation:td 7s ease-in-out infinite}.tide.t1{animation-duration:9s;animation-direction:reverse}@keyframes td{50%{transform:translate(20px,6px)}}
-.beam{transform-origin:3px -48px;animation:bm 8s ease-in-out infinite}@keyframes bm{50%{transform:scaleX(-1)}}
-/* cranes: 12 seconds a container, from the quay to the ship */
-.trolley,.rope,.load{animation:tr 12s ease-in-out var(--t) infinite}
-@keyframes tr{0%,8%,96%,100%{transform:none}38%,66%{transform:translate(173.2px,-99.9px)}}
-.rope{transform:scaleY(.04);animation-name:rp}@keyframes rp{0%,40%,64%,100%{transform:scaleY(.04)}50%,54%{transform:scaleY(1)}}
-.load{animation-name:ld}@keyframes ld{0%,4%{transform:none;opacity:1}7%,40%{transform:none;opacity:0}50%{transform:translateY(var(--d));opacity:0}52%,54%{transform:translateY(var(--d));opacity:1}64%,100%{transform:none;opacity:1}}
-.wake{opacity:0}.sail{animation:sail 9s ease-in forwards}.sail .wake{opacity:.75;animation:wk .8s linear infinite}@keyframes sail{to{transform:translate(1080px,623px)}}@keyframes wk{from{stroke-dashoffset:0}to{stroke-dashoffset:68}}
+.glint{opacity:.35;animation:gt 4s ease-in-out infinite}@keyframes gt{0%,100%{opacity:0;transform:none}50%{opacity:.7;transform:translate(10px,2px)}}
+.cruise{transform:translate(560px,190px);animation:cr 90s linear infinite}@keyframes cr{0%{transform:translate(424px,190px);opacity:0}4%,96%{opacity:1}100%{transform:translate(690px,190px);opacity:0}}
+.beam{transform-origin:1617px 540px;animation:bm 9s ease-in-out infinite}@keyframes bm{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(-1);opacity:.6}}
+.glow{animation:gw 1.6s ease-in-out infinite}@keyframes gw{0%,100%{opacity:.05}50%{opacity:.75}}
+/* the end of the mission: the camera moves in on the ship */
+.sail{transform-origin:380px 800px;animation:sail 9s cubic-bezier(.45,0,.35,1) forwards}@keyframes sail{to{transform:scale(1.75)}}
 .arrive{animation:ar .45s cubic-bezier(.22,1,.36,1)}@keyframes ar{from{opacity:0;transform:scale(1.035)}}
-@media(prefers-reduced-motion:reduce){.pin,.blink,.sway,.plane,.gull,.flap,.cloud,.tide,.beam,.trolley,.rope,.load,.sail,.sail .wake,.arrive{animation:none}}
+.chipface{display:block;border-radius:50%;object-fit:cover}
+@media(prefers-reduced-motion:reduce){.pin,.plane,.gull,.flap,.glint,.cruise,.beam,.glow,.sail,.arrive{animation:none}}
+/* intro video: the button and its window (intro.js) */
+.vid{display:flex;align-items:center;gap:14px;width:100%;padding:8px;border:0;border-radius:18px;background:#0B2D63;color:#DCE6F5;text-align:left;font:inherit;font-size:14px;line-height:1.4;cursor:pointer;transition:background .2s}.vid:hover{background:#164194}
+.vid>span:first-child{position:relative;flex:none;width:112px;border-radius:12px;overflow:hidden}.vid img{display:block;width:100%;height:auto;transition:transform .4s cubic-bezier(.22,1,.36,1)}.vid:hover img{transform:scale(1.06)}
+.vid i{position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;background:#F9B233}.vid i:after{content:"";position:absolute;left:13px;top:10px;border:7px solid transparent;border-left:11px solid #0B2D63;border-right:0}
+.vid b{display:block;font:700 18px/1.3 Sora,Inter,Arial;color:#fff}
+.intro{width:min(1100px,calc(100vw - 24px),calc((100dvh - 120px)*16/9));max-width:none;max-height:none;padding:0;border:0;border-radius:24px;overflow:hidden;background:#0B2D63;color:#fff}.intro::backdrop{background:rgba(5,20,48,.82)}.intro[open]{animation:ar .45s cubic-bezier(.22,1,.36,1)}
+.intro video{display:block;width:100%;aspect-ratio:16/9;background:#0B2D63}.introb{display:flex;flex-wrap:wrap;gap:10px;padding:14px 16px}.introx{margin:0;padding:14px 16px 0}
+@media(prefers-reduced-motion:reduce){.intro[open]{animation:none}.vid img{transition:none}}

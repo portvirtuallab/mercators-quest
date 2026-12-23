@@ -15,6 +15,8 @@ const HEAD = {
   set: ['Setting', 'Value', 'What it is for']
 };
 const DECISION = ['To review', 'Accepted', 'Needs work'];
+/* What a decision is worth, in points. Change the values in the Settings tab, not here. */
+const REVIEW = { 'Accepted': ['Points for accepted evidence', 10], 'Needs work': ['Points for evidence that needs work', -5] };
 const NAVY = '#0B2D63';
 const GAME_URL = 'https://portvirtuallab.github.io/mercators-quest/';
 const col = (tab, name) => HEAD[tab].indexOf(name) + 1;
@@ -50,6 +52,7 @@ function setup() {
     ['Play Haulier reference €', 333.75, '62 km, Spain, 1 unit, with weighers.'],
     ['Evidence folder ID', DriveApp.createFolder("Mercator's Quest · Evidence").getId(), 'Drive folder that receives the screenshots and PDFs.']
   ]);
+  reviewSettings_();
   set.setColumnWidth(1, 200).setColumnWidth(2, 380).setColumnWidth(3, 520);
   const blank = ss.getSheets().filter(s => Object.keys(TAB).every(k => TAB[k] !== s.getName()) && s.getLastRow() === 0);
   blank.forEach(s => ss.deleteSheet(s));
@@ -180,7 +183,7 @@ function board_(q) {
   const pin = String(q.pin || ''), cache = CacheService.getScriptCache(), hit = cache.get('b' + pin);
   if (hit) return JSON.parse(hit);
   const ses = session_(pin, true), c = k => col('team', k) - 1;
-  const out = { ok: true, session: ses.name, open: ses.open, points: ses.points, missions: 11, teams: rows_('team').filter(r => String(r[1]) === ses.pin).map(r => ({ id: String(r[0]), team: String(r[2]), step: Number(r[c('Mission')]) || 1, score: ses.points ? Number(r[c('Total')]) || 0 : null, m: Number(r[c('Mercators')]) || 0, ev: Number(r[c('Evidence')]) || 0, ok: Number(r[c('Accepted')]) || 0, min: Number(r[c('Minutes')]) || 0 })) };
+  const out = { ok: true, session: ses.name, open: ses.open, points: ses.points, missions: 11, review: reviewPoints_(), teams: rows_('team').filter(r => String(r[1]) === ses.pin).map(r => ({ id: String(r[0]), team: String(r[2]), step: Number(r[c('Mission')]) || 1, score: ses.points ? Number(r[c('Total')]) || 0 : null, m: Number(r[c('Mercators')]) || 0, ev: Number(r[c('Evidence')]) || 0, ok: Number(r[c('Accepted')]) || 0, no: Number(r[c('Needs work')]) || 0, min: Number(r[c('Minutes')]) || 0 })) };
   cache.put('b' + pin, JSON.stringify(out), 5);
   return out;
 }
@@ -194,11 +197,22 @@ function saveProgress_(t, q) {
   const st = String(q.state || ''); if (st.charAt(0) === '{' && st.length < 49000) put('State', st);
 }
 
+/* Adds the two review settings to a spreadsheet that does not have them yet. */
+function reviewSettings_() {
+  const s = sheetOf('set'), have = rows_('set').map(r => r[0]);
+  Object.keys(REVIEW).forEach(d => { if (have.indexOf(REVIEW[d][0]) < 0) s.getRange(s.getLastRow() + 1, 1, 1, 3).setValues([[REVIEW[d][0], REVIEW[d][1], 'Added to the total for each piece of evidence marked ' + d + '. Use 0 to switch it off.']]); });
+}
+function reviewPoints_() {
+  const out = {};
+  Object.keys(REVIEW).forEach(d => { const v = setting_(REVIEW[d][0]); out[d] = v === '' || isNaN(v) ? REVIEW[d][1] : Number(v); });
+  return out;
+}
+
 /* Adds up the review of one team, writes its row and returns the feedback for the students. */
 function totals_(id, t) {
-  const c = k => col('ev', k) - 1, L = rows_('ev').filter(r => String(r[0]) === String(id)), rev = {};
+  const c = k => col('ev', k) - 1, L = rows_('ev').filter(r => String(r[0]) === String(id)), rev = {}, worth = reviewPoints_();
   let pts = 0, ok = 0, no = 0;
-  L.forEach(r => { const d = r[c('Decision')]; pts += Number(r[c('Trainer points')]) || 0; if (d === 'Accepted') ok++; if (d === 'Needs work') no++; rev[r[c('Key')]] = { d: d, c: String(r[c('Comment for the team')] || '') }; });
+  L.forEach(r => { const d = r[c('Decision')], p = (Number(r[c('Trainer points')]) || 0) + (worth[d] || 0); pts += p; if (d === 'Accepted') ok++; if (d === 'Needs work') no++; rev[r[c('Key')]] = { d: d, c: String(r[c('Comment for the team')] || ''), p: p }; });
   const s = sheetOf('team'), put = (k, v) => { t.row[col('team', k) - 1] = v; };
   put('Trainer points', pts); put('Evidence', L.length); put('Accepted', ok); put('Needs work', no); put('Total', (Number(t.row[col('team', 'Game points') - 1]) || 0) + pts);
   t.row[2] = safe_(t.row[2]); t.row[3] = safe_(t.row[3]); t.row[col('team', 'Reflection') - 1] = safe_(t.row[col('team', 'Reflection') - 1]);
@@ -213,7 +227,7 @@ function onEdit(e) {
   s.getRange(a, 1, e.range.getLastRow() - a + 1, 1).getValues().forEach(r => { if (r[0]) ids[r[0]] = 1; });
   recalc_(Object.keys(ids));
 }
-function recalcAll() { recalc_(rows_('team').map(r => String(r[0]))); }
+function recalcAll() { reviewSettings_(); recalc_(rows_('team').map(r => String(r[0]))); }
 function recalc_(ids) { lock_(() => rows_('team').forEach((r, i) => { if (ids.indexOf(String(r[0])) >= 0) totals_(r[0], { row: r, n: i + 2 }); })); }
 
 function check_(key, total) {
