@@ -17,6 +17,7 @@ const HEAD = {
 const DECISION = ['To review', 'Accepted', 'Needs work'];
 /* What a decision is worth, in points. Change the values in the Settings tab, not here. */
 const REVIEW = { 'Accepted': ['Points for accepted evidence', 10], 'Needs work': ['Points for evidence that needs work', -5] };
+const TRAINER = 'Trainer code';
 const NAVY = '#0B2D63';
 const GAME_URL = 'https://portvirtuallab.github.io/mercators-quest/';
 const col = (tab, name) => HEAD[tab].indexOf(name) + 1;
@@ -113,10 +114,18 @@ function doGet(e) {
 
 function doPost(e) {
   return json_(guard_(() => {
-    const q = JSON.parse(e.postData.contents), f = { join: join_, resume: resume_, sync: sync_, evidence: evidence_, code: code_, board: board_ }[q.action];
+    const q = JSON.parse(e.postData.contents), f = { join: join_, resume: resume_, sync: sync_, evidence: evidence_, code: code_, board: board_, trainer: trainer_ }[q.action];
     if (!f) throw new Error('Unknown action.');
     return f(q);
   }));
+}
+
+/* Opens the trainer page of the game. The code is in the Settings tab. */
+function trainer_(q) {
+  const code = String(setting_(TRAINER)).trim().toLowerCase();
+  if (!code) throw new Error('There is no trainer code yet. In the spreadsheet, choose Mercator\'s Quest > Recalculate totals, then look in Settings.');
+  if (clean_(q.code, 40).toLowerCase() !== code) { Utilities.sleep(1000); throw new Error('That code is not correct. It is in the Settings tab of your spreadsheet.'); }
+  return { ok: true };
 }
 
 function join_(q) {
@@ -197,10 +206,15 @@ function saveProgress_(t, q) {
   const st = String(q.state || ''); if (st.charAt(0) === '{' && st.length < 49000) put('State', st);
 }
 
-/* Adds the two review settings to a spreadsheet that does not have them yet. */
+/* Adds the review points and the trainer code to a spreadsheet that does not have them yet. */
 function reviewSettings_() {
   const s = sheetOf('set'), have = rows_('set').map(r => r[0]);
   Object.keys(REVIEW).forEach(d => { if (have.indexOf(REVIEW[d][0]) < 0) s.getRange(s.getLastRow() + 1, 1, 1, 3).setValues([[REVIEW[d][0], REVIEW[d][1], 'Added to the total for each piece of evidence marked ' + d + '. Use 0 to switch it off.']]); });
+  if (have.indexOf(TRAINER) < 0) {
+    const n = s.getLastRow() + 1, abc = 'abcdefghjkmnpqrstuvwxyz23456789';
+    s.getRange(n, 2).setNumberFormat('@');
+    s.getRange(n, 1, 1, 3).setValues([[TRAINER, Array.from({ length: 8 }, () => abc[Math.floor(Math.random() * abc.length)]).join(''), 'Opens Trainer access on the game page. Change it whenever you like. Do not give it to students.']]);
+  }
 }
 function reviewPoints_() {
   const out = {};

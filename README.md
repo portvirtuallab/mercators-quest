@@ -69,6 +69,12 @@ The score of each team, category by category, is in **Teams**.
 
 To hide the points on screen, untick `Show points` in Sessions. To close the class, untick `Open`.
 
+## Trainer access
+
+**Trainer access**, on the start screen, opens the evidence files that teams send by hand and a solved sample team, so it asks for a code. The code is in **Settings**, row `Trainer code`. Change it whenever you like. If the row is missing, choose **Mercator's Quest > Recalculate totals**.
+
+The game is a public page, so the code keeps students out but does not hide the answers from someone who reads the source.
+
 ## Personal data
 
 First names, answers and screenshots are stored in the sheet and the Drive of the person who creates it. The leaderboard shows team names only.
