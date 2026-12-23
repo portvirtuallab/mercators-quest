@@ -182,7 +182,35 @@ const incOf=s=>INC[s.seed%3],badOf=s=>{const w=['pod','bk','pk','gw'],a=s.seed%4
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{try{localStorage.setItem(KEY,JSON.stringify({...S,files:{}}))}catch{}}}
 const clock=()=>{const t=Math.floor(S.sec/60);return String(Math.floor(8+(57+t)/60)).padStart(2,'0')+':'+String((57+t)%60).padStart(2,'0')};
 const lead=n=>S.members.length?S.members[(n-1)%S.members.length]:'The team';
-function beep(fs,d=.09,ty='triangle'){if(!S?.snd)return;try{ac??=new AudioContext();fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*d;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+d*1.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*1.7)})}catch{}}
+/* Sounds are made here, with no audio files. Browsers allow sound only after the first click or key. */
+let gest=0,mix;const wake=()=>{gest=1;if(!S?.snd)return;try{if(!ac){ac=new AudioContext();mix=ac.createDynamicsCompressor();mix.connect(ac.destination)}if(ac.state!=='running')ac.resume().catch(()=>{})}catch{}};
+addEventListener('click',wake,true);addEventListener('keydown',wake,true);
+const play=f=>{if(!S?.snd||!gest)return;try{wake();ac.state==='running'?f(ac.currentTime+.01):ac.resume().then(()=>f(ac.currentTime+.01)).catch(()=>{})}catch{}};
+const env=(t,d,v,a=.008)=>{const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.setValueAtTime(v,Math.max(t+a,t+d*.55));g.gain.exponentialRampToValueAtTime(.0001,t+d);g.connect(mix);return g};
+const tone=(t,f,d,v=.12,ty='sine',to=f,a)=>{const o=ac.createOscillator();o.type=ty;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);o.connect(env(t,d,v,a));o.start(t);o.stop(t+d+.02)};
+let hiss;const wind=(t,f,d,v=.2,to=f,q=1,a)=>{if(!hiss){hiss=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const x=hiss.getChannelData(0);for(let k=0;k<x.length;k++)x[k]=Math.random()*2-1}const n=ac.createBufferSource(),b=ac.createBiquadFilter();n.buffer=hiss;n.loop=true;b.type='bandpass';b.Q.value=q;b.frequency.setValueAtTime(f,t);b.frequency.exponentialRampToValueAtTime(to,t+d);n.connect(b).connect(env(t,d,v,a));n.start(t,Math.random());n.stop(t+d+.02)};
+const SND={
+ring:t=>{for(const w of[0,.62])for(let k=0;k<11;k++)tone(t+w+k*.042,k%2?1180:940,.05,.16,'triangle')},
+pickup:t=>{wind(t,1800,.05,.5);tone(t+.03,190,.09,.2)},
+keys:t=>{[0,.09,.16,.27,.34,.45].forEach((x,k)=>wind(t+x,2200+k%3*500,.03,.45,1400,2))},
+drawer:t=>{wind(t,500,.28,.5,1100,1,.08);tone(t+.26,130,.08,.2)},
+clink:t=>{tone(t,2300,.35,.08);tone(t+.01,3450,.22,.04)},
+printer:t=>{for(let k=0;k<5;k++)wind(t+k*.13,900+k%2*500,.1,.4,700,3);tone(t+.7,170,.32,.1,'square',120)},
+water:t=>{for(let k=0;k<8;k++)tone(t+k*.1+Math.random()*.04,220+Math.random()*160,.09,.16,'sine',520)},
+locked:t=>{tone(t,150,.07,.2,'square');tone(t+.12,130,.08,.2,'square')},
+till:t=>{tone(t,1560,.5,.09);tone(t+.09,2080,.6,.09)},
+gull:t=>{[[0,.26],[.32,.2],[.56,.17]].forEach(([x,d])=>{tone(t+x,1250,d*.4,.07,'sawtooth',1750);tone(t+x+d*.4,1750,d*.8,.07,'sawtooth',1000)})},
+ship:t=>{[98,147,196].forEach((f,k)=>tone(t,f,1.3,[.2,.12,.05][k],'sawtooth',f*.985,.12))},
+truck:t=>{[0,.3].forEach(x=>[330,415].forEach(f=>tone(t+x,f,x?.45:.2,.08,'sawtooth',f,.02)))},
+plane:t=>{wind(t,300,1.7,.5,1500,.8,.7);tone(t,180,1.7,.04,'sawtooth',420,.7)},
+sea:t=>{wind(t,420,1.6,.4,260,.6,.6);SND.gull(t+.5)},
+school:t=>{[784,659,880].forEach((f,k)=>tone(t+k*.24,f,.7,.1))}};
+const sfx=n=>SND[n]&&play(SND[n]);
+const HIT={phone:'pickup',drawer:'drawer',cabinet:'drawer',printer:'printer',machine:'water',coffee:'clink',sideboard:'locked',calculator:'keys',window:'ship',envelope:'drawer',chip:'gull',monument:'clink',door:'school'},HERE={sdg:'ship',haulier:'truck',air:'plane',market:'till',escola:'school',bay:'sea'};
+/* the office phone rings until somebody answers it */
+const ringing=()=>S?.team&&loc==='office'&&!S.g.phone&&$('#start').hidden&&$('#sheet').hidden&&$('#trainer').hidden&&!document.hidden&&!document.querySelector('dialog[open]');
+setInterval(()=>{if(ringing())sfx('ring')},3600);
+function beep(fs,d=.09,ty='triangle'){play(t=>fs.forEach((f,k)=>tone(t+k*d,f,d*1.6,ty==='triangle'?.13:.06,ty)))}
 let tt;const toast=t=>{$('#toast').textContent=t;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,3400)};
 function pay(n,why){S.m+=n;S.tx.push([clock(),why,n,S.m]);beep(n>0?[880,1175,1568]:[520,390]);hud()}
 const reward=(n,why)=>{pay(n,why);toast('+'+n+' Mercators. '+why)};
@@ -217,7 +245,7 @@ function tick(n=1){if(S.step<END)S.sec+=n;const r=CASE.minutes*60-S.sec,a=Math.a
 let chipT='';function say(t){chipT=t;$('#ct').textContent=t}
 const nextLoc=()=>{const l=STEPS[S.step][1];if(l==='sdg'&&!S.g.codeS)return'market';if(l==='air'&&!S.g.codeA)return'market';if(S.step===6&&!S.g.codeH)return'market';return l};
 function scene(){$('#app').classList.toggle('of',loc==='office');$('#scene').innerHTML=loc==='bay'?bay({next:S.step<END?nextLoc():''}):loc==='office'?officeSc({phone:S.g.phone,card:S.g.card}):loc==='sdg'?sdgSc():loc==='haulier'?haulSc():loc==='air'?airSc():loc==='escola'?escSc():marketSc();$('#mapb').hidden=loc==='bay'||S.step<3;const g=$('#stage');if(g.scrollWidth>g.clientWidth)g.scrollLeft=(g.scrollWidth-g.clientWidth)*(loc==='bay'?({office:.1,market:.3,sdg:.45,haulier:.75,air:.75}[nextLoc()]):loc==='office'?(S.g.phone?1:.04):loc==='escola'?.33:.12)}
-function go(l){closeS();loc=l;S.loc=l;save();scene();$('#scene>svg').classList.add('arrive');if(['sdg','haulier','market','air','escola'].includes(l))setTimeout(()=>loc===l&&!sheetFn&&talk(),450);say(l==='escola'?'That is Marco. He reads. I eat sandwiches. Together we know everything.':l==='bay'?`Next stop: ${PLACES[nextLoc()].n}. Follow the amber sign.`:l==='office'&&S.step>=8&&S.step<END?'Home again. The computer has your next task.':STEPS[S.step][2])}
+function go(l){closeS();loc=l;S.loc=l;save();scene();sfx(HERE[l]);$('#scene>svg').classList.add('arrive');if(['sdg','haulier','market','air','escola'].includes(l))setTimeout(()=>loc===l&&!sheetFn&&talk(),450);say(l==='escola'?'That is Marco. He reads. I eat sandwiches. Together we know everything.':l==='bay'?`Next stop: ${PLACES[nextLoc()].n}. Follow the amber sign.`:l==='office'&&S.step>=8&&S.step<END?'Home again. The computer has your next task.':STEPS[S.step][2])}
 function sheet(fn,wide){sheetFn=fn;const o=fn();$('#sheet').hidden=false;$('#sheet').className=wide?'wide':'';$('#sh').innerHTML=`<div><div class="eb">${o.e}</div><h2>${o.t}</h2></div>${o.img?`<img src="${IMG[o.img]}" alt="">`:''}<button class="x" data-x aria-label="Close">×</button>`;$('#sbody').innerHTML=o.b;$('#sbody').scrollTop=0}
 const redraw=()=>{const y=$('#sbody').scrollTop,w=$('#sheet').className;if(sheetFn){sheet(sheetFn,w);$('#sbody').scrollTop=y}};
 function closeS(){sheetFn=null;$('#sbody iframe')?.remove();$('#sheet').hidden=true}
@@ -340,7 +368,7 @@ async function saveFile(n,t){if(downloads){try{await downloads.save({filename:n,
 async function attach(k,f){if(!f)return;const rd=b=>new Promise((r,j)=>{const x=new FileReader;x.onload=()=>r(x.result);x.onerror=j;x.readAsDataURL(b)});try{let u;if(f.type==='application/pdf'){if(f.size>3e6)return toast('That PDF is over 3 MB. Attach a smaller one.');u=await rd(f)}else if(f.type.startsWith('image/')){const i=await createImageBitmap(f),q=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*q;c.height=i.height*q;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);u=c.toDataURL('image/jpeg',.82)}else return toast('Attach an image or a PDF.');(S.files[k]??=[]).push({n:f.name.slice(0,80),u});if(S.ev[k])S.q[k]=1;delete errs['up-'+k];save();hud();pump();toast('Attached to '+EV.find(e=>e[0]===k)[1]);redraw()}catch{toast('That file could not be read. Try another image or PDF.')}}
 /* ---------- start ---------- */
 function start(){$('#start').hidden=false;$('#sart').innerHTML=bay({plain:1});const dr=()=>{$('#tc').innerHTML=TEAMS.map(t=>`<button type="button" data-tn="${t}" aria-pressed="${$('#tn').value===t}">${t}</button>`).join('')};dr();$('#tc').onclick=e=>{const b=e.target.closest('button');if(b){$('#tn').value=b.dataset.tn;dr()}};$('#tn').oninput=dr;$('#pinw').hidden=!API;$('#resb').hidden=!API;const p=new URLSearchParams(location.search).get('pin');if(p)$('#pin').value=p.slice(0,6);$('#cont').hidden=!(S&&S.team);if(S?.team)$('#cont').textContent=`Continue with ${S.team}`}
-function enter(){NET.gone=0;$('#start').hidden=true;loc=S.loc||'office';hud();scene();$('#snd').textContent=S.snd?'Sound on':'Sound off';say(S.g.phone?STEPS[S.step][2]:'Good morning. I am Chip. The manager is missing and the phone is ringing. Shall we?');if(S.step===END)sheet(A.result);pump()}
+function enter(){NET.gone=0;setTimeout(()=>{if(ringing())sfx('ring')},700);$('#start').hidden=true;loc=S.loc||'office';hud();scene();$('#snd').textContent=S.snd?'Sound on':'Sound off';say(S.g.phone?STEPS[S.step][2]:'Good morning. I am Chip. The manager is missing and the phone is ringing. Shall we?');if(S.step===END)sheet(A.result);pump()}
 $('#sf').onsubmit=async e=>{e.preventDefault();const t=$('#tn').value.trim(),m=$('#tm').value.split(/[,\n;]+/).map(x=>x.trim()).filter(Boolean).slice(0,6),pin=$('#pin').value.trim(),er=x=>$('#se').textContent=x;if(API&&!/^\d{6}$/.test(pin))return er('Enter the six-digit PIN your trainer gave you.');if(!t||!m.length)return er('Add a team name and at least one player.');er('');const n=fresh();n.team=t.slice(0,40);n.members=m.map(x=>x.slice(0,30));
  if(API){const b=$('#sgo');b.disabled=true;b.textContent='Joining…';try{const j=await call('join',{pin,team:n.team,members:n.members});n.net={id:j.id,token:j.token,code:j.code,pin};n.air=j.air?1:0;n.team=j.team}catch(x){er(x.message);return}finally{b.disabled=false;b.textContent='Start your adventure'}}
  S=n;save();enter();if(S.net)toast('Your team code is '+S.net.code)};
@@ -364,7 +392,7 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if(!S
  if(b=q('a.pdf')){if(downloads){e.preventDefault();const s=TR.open&&!$('#trainer').hidden?TR.packs[TR.open]:S,f=s.files[b.dataset.k][b.dataset.i];downloads.save({filename:f.n.replace(/(\.pdf)?$/i,'.pdf'),data:Uint8Array.from(atob(f.u.split(',')[1]),c=>c.charCodeAt(0))}).catch(()=>{})}return}
  if(q('[data-x]'))return closeS();if(q('[data-back]')&&BACK)return BACK();
  if(b=q('[data-go]')){return go(b.dataset.go)}
- if(b=q('[data-hot]')){const h=b.dataset.hot;if(h==='talk')return talk();return OFFICE[h]?.()}
+ if(b=q('[data-hot]')){const h=b.dataset.hot;if(h==='talk')return talk();sfx(h==='computer'?S.g.card?'keys':'locked':h==='phone'&&S.g.phone?'pickup':HIT[h]);return OFFICE[h]?.()}
  if(q('[data-egg]')){if(S.g.egg)return say('He is waving. We are not waving back.');S.g.egg=1;reward(25,'Max found on a cruise ship');save();return say('Is that Max? On the sun deck? With a cocktail?')}
  if(b=q('[data-ans]')){S.g.phone=1;S.g.ans=+b.dataset.ans;save();scene();say('Try the blue notebook.');return redraw()}
  if(b=q('[data-ev]')){const k=b.dataset.ev,prev=sheetFn,w=$('#sheet').className;const i=EV.findIndex(x=>x[0]===k);BACK=prev?()=>sheet(prev,w):null;return sheet(()=>({e:'Evidence E'+(i+1),t:EV[i][1],b:(S.rev[k]?.d&&S.rev[k].d!=='To review'?`<p class="note ${S.rev[k].d==='Accepted'?'ok':'wa'}"><b>${esc(S.rev[k].d)}${ptx(+S.rev[k].p)}.</b> ${esc(S.rev[k].c||'')}</p>`:'')+doc(k,S)+(['sea','air','road'].includes(k)&&S.rev[k]?.d!=='Accepted'?upBox(k):'')+(prev?'<div class="acts"><button class="btn s" data-back>Back</button></div>':'')}))}
@@ -377,7 +405,7 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;if(!S
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest?.('g[role=button]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}if(e.key==='Escape')closeS()});
 document.addEventListener('input',e=>{if(e.target.id==='dq'){const t=e.target.value.trim().toLowerCase();let n=0;document.querySelectorAll('.dict>div').forEach(d=>{d.hidden=!d.textContent.toLowerCase().includes(t);n+=!d.hidden});$('#dn').textContent=n?n+(n===1?' word':' words'):'No word found. Try a shorter one.'}if(e.target.matches('[data-f]')){S.f[e.target.id]=e.target.value;save()}});
 document.addEventListener('change',e=>{if(e.target.dataset?.att)attach(e.target.dataset.att,e.target.files[0])});
-$('#out').onclick=()=>{msg='';sheet(leaveSheet)};$('#menu').onclick=()=>{msg='';sheet(menuSheet)};$('#hintb').onclick=hint;$('#mapb').onclick=()=>go('bay');$('#wal').onclick=()=>sheet(A.market);$('#snd').onclick=()=>{S.snd=S.snd?0:1;$('#snd').textContent=S.snd?'Sound on':'Sound off';save()};
+$('#out').onclick=()=>{msg='';sheet(leaveSheet)};$('#menu').onclick=()=>{msg='';sheet(menuSheet)};$('#hintb').onclick=()=>{sfx('gull');hint()};$('#mapb').onclick=()=>go('bay');$('#wal').onclick=()=>sheet(A.market);$('#snd').onclick=()=>{S.snd=S.snd?0:1;$('#snd').textContent=S.snd?'Sound on':'Sound off';save()};
 setInterval(()=>{if(S?.team&&$('#start').hidden&&$('#trainer').hidden&&!document.hidden&&!$('.yt')){tick();if(S.sec%10===0)save()}},1000);
 /* ---------- trainer ---------- */
 const TR={packs:{},rev:{},open:null};try{Object.assign(TR,JSON.parse(localStorage.getItem(KEY+'-tr')||'{}'))}catch{}
