@@ -73,7 +73,7 @@ To hide the points on screen, untick `Show points` in Sessions. To close the cla
 
 The school is on the map from mission 3. Marco opens the **Knowledge Hub**, the **Logistics Dictionary** and **Discover the Escola**. Visits are optional and do not change the points, but the mission clock keeps running.
 
-To change the texts, look for `HUB`, `DICT` and `FACTS` in `index.html`. Every entry in the Knowledge Hub carries its source.
+To change the texts, look for `HUB`, `DICT` and `FACTS` in `index.html`. Every entry in the Knowledge Hub carries its source. The anniversary video is the YouTube code in `V20`; the mission clock stops while it is open.
 
 ## Trainer access
 
