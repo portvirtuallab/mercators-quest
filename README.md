@@ -69,6 +69,12 @@ The score of each team, category by category, is in **Teams**.
 
 To hide the points on screen, untick `Show points` in Sessions. To close the class, untick `Open`.
 
+## Escola Europea and Marco
+
+The school is on the map from mission 3. Marco opens the **Knowledge Hub**, the **Logistics Dictionary** and **Discover the Escola**. Visits are optional and do not change the points, but the mission clock keeps running.
+
+To change the texts, look for `HUB`, `DICT` and `FACTS` in `index.html`. Every entry in the Knowledge Hub carries its source.
+
 ## Trainer access
 
 **Trainer access**, on the start screen, opens the evidence files that teams send by hand and a solved sample team, so it asks for a code. The code is in **Settings**, row `Trainer code`. Change it whenever you like. If the row is missing, choose **Mercator's Quest > Recalculate totals**.
